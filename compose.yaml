@@ -1,0 +1,70 @@
+name: infralab
+x-web: &web
+  restart: unless-stopped
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  read_only: true
+  tmpfs: [/tmp]
+  healthcheck:
+    test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8000/health"]
+    interval: 10s
+    timeout: 4s
+    retries: 8
+services:
+  proxy:
+    image: jc21/nginx-proxy-manager:2.17.1
+    restart: unless-stopped
+    networks: [edge, public_app, private_app]
+    ports: ["127.0.0.1:8080:80", "127.0.0.1:8181:81"]
+    volumes: [proxy_data:/data, certificates:/etc/letsencrypt]
+    healthcheck:
+      test: ["CMD", "/usr/bin/check-health"]
+      interval: 15s
+      timeout: 6s
+      retries: 12
+  website:
+    <<: *web
+    image: nginx:1.30.9-alpine
+    user: nginx
+    entrypoint: ["nginx", "-g", "daemon off;"]
+    networks: [public_app]
+    volumes:
+      - ./apps/website/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./apps/website/html:/usr/share/nginx/html:ro
+  portal:
+    <<: *web
+    build: {context: ., dockerfile: apps/Dockerfile, args: {APP: portal}}
+    networks: [private_app]
+    environment:
+      COOKIE_SECURE: "${COOKIE_SECURE:-0}"
+    volumes: [portal_data:/data, portal_keys:/keys]
+  dashboard:
+    <<: *web
+    build: {context: ., dockerfile: apps/Dockerfile, args: {APP: dashboard}}
+    networks: [edge]
+    volumes: [./evidence/published:/reports:ro]
+  kuma:
+    image: louislam/uptime-kuma:2.5.13
+    restart: unless-stopped
+    networks: [edge, public_app, private_app]
+    ports: ["127.0.0.1:3001:3001"]
+    volumes: [kuma_data:/app/data]
+  backup:
+    profiles: [jobs]
+    build: {context: ., dockerfile: backup/Dockerfile}
+    network_mode: none
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes: [portal_data:/source:ro, repository:/repository, backup_keys:/keys]
+networks:
+  edge: {}
+  public_app: {internal: true}
+  private_app: {internal: true}
+volumes:
+  portal_data: {}
+  portal_keys: {}
+  proxy_data: {}
+  certificates: {}
+  kuma_data: {}
+  repository: {}
+  backup_keys: {}

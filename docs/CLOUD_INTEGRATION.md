@@ -1,0 +1,4 @@
+# Optional remote work is gated
+Local core acceptance is required first. compose.cloud.yaml is an inert overlay. No cloud resources, Terraform project or tunnel are provisioned. Use the SSH forwarding instructions in DEPLOYMENT.md for a disposable host.
+
+After acceptance and separate authorization, reserve a dedicated test hostname for Terraform with scoped DNS permissions and keep its state private. Assign different hostnames to Tunnel. Place cloudflared on edge and allow only the intended proxy routes. Require Access for office, retain portal login, enable secure cookies and keep both administration ports and dashboard private. Browser HTTPS terminates at Cloudflare. Tunnel transport is encrypted but forwarding to HTTP NPM and the HTTP backend hops would be plaintext. Review this trust boundary before enabling access.

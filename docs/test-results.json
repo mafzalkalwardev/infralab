@@ -1,0 +1,328 @@
+{
+  "version": "0.1.0rc1",
+  "timestamp": "2026-12-16T05:49:51.685935-05:00",
+  "environment": "Windows 11, Python 3.12.10, Compose 2.40.3 standalone, Nginx 1.30.9 native, Restic 0.20.0",
+  "cases": [
+    {
+      "id": "test_live",
+      "duration_s": 0.0,
+      "outcome": "skipped",
+      "reason": "requires preconfigured Docker lab"
+    },
+    {
+      "id": "test_persistence",
+      "duration_s": 0.0,
+      "outcome": "skipped",
+      "reason": "explicit downtime opt-in"
+    },
+    {
+      "id": "test_rendered_model",
+      "duration_s": 0.086,
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "id": "test_native_routes",
+      "duration_s": 4.947,
+      "outcome": "passed",
+      "reason": null,
+      "scope": "Native Nginx loopback proxy and website processes. Docker, NPM and Kuma were absent.",
+      "observations": [
+        {
+          "action": "outage",
+          "requested": "2026-12-16T10:49:54.605036+00:00",
+          "command_completed": "2026-12-16T10:49:54.612680+00:00",
+          "observed": "2026-12-16T10:49:56.663965+00:00",
+          "http": 502,
+          "source": "CLI HTTP",
+          "office_http": 200
+        },
+        {
+          "action": "recover",
+          "requested": "2026-12-16T10:49:56.697487+00:00",
+          "command_completed": "2026-12-16T10:49:56.702147+00:00",
+          "observed": "2026-12-16T10:49:56.724850+00:00",
+          "http": 200,
+          "source": "CLI HTTP",
+          "office_http": 200
+        }
+      ]
+    },
+    {
+      "id": "test_logout_revokes_and_expired_sessions_fail",
+      "duration_s": 0.754,
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "id": "test_backup_excludes_sessions_and_keeps_live_login",
+      "duration_s": 0.579,
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "id": "test_bad_inventory_never_looks_like_valid_recovery",
+      "duration_s": 0.441,
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "id": "test_restore_refuses_corrupt_sqlite_even_with_matching_hashes",
+      "duration_s": 0.43,
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "id": "test_existing_documents_never_overwritten",
+      "duration_s": 0.027,
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "id": "test_mismatched_account_volume_fails_closed",
+      "duration_s": 0.504,
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "id": "test_document_metadata_and_large_ids",
+      "duration_s": 0.567,
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "id": "test_secure_cookie_mode",
+      "duration_s": 0.392,
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "id": "test_remote_context_cannot_touch_compose",
+      "duration_s": 0.001,
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "id": "test_ambiguous_outage_requests_restart",
+      "duration_s": 0.0,
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "id": "test_report_filters_fields_and_keeps_latest_per_check",
+      "duration_s": 1.194,
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "id": "test_backup_needs_running_portal",
+      "duration_s": 0.001,
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "id": "test_restic_new_snapshot_identity_and_offset_order",
+      "duration_s": 0.007,
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "id": "test_worker_must_prove_full_restore[result0]",
+      "duration_s": 0.001,
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "id": "test_worker_must_prove_full_restore[result1]",
+      "duration_s": 0.001,
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "id": "test_worker_must_prove_full_restore[result2]",
+      "duration_s": 0.0,
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "id": "test_malformed_report_does_not_look_healthy",
+      "duration_s": 0.334,
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "id": "test_manifest",
+      "duration_s": 0.404,
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "id": "test_real_restic",
+      "duration_s": 8.535,
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "id": "test_boundaries",
+      "duration_s": 0.008,
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "id": "test_down",
+      "duration_s": 0.006,
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "id": "test_missing_engine",
+      "duration_s": 0.661,
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "id": "test_dashboard",
+      "duration_s": 0.349,
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "id": "test_demo",
+      "duration_s": 0.001,
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "id": "test_foreign_checkout",
+      "duration_s": 0.0,
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "id": "test_policy[hr-expected0]",
+      "duration_s": 0.522,
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "id": "test_policy[finance-expected1]",
+      "duration_s": 0.523,
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "id": "test_policy[admin-expected2]",
+      "duration_s": 0.581,
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "id": "test_monitor_receipt_matches_one_drill",
+      "duration_s": 0.584,
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "id": "test_reject_unmatched_monitor_times[-20-50]",
+      "duration_s": 0.073,
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "id": "test_reject_unmatched_monitor_times[41-50]",
+      "duration_s": 0.014,
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "id": "test_reject_unmatched_monitor_times[10-39]",
+      "duration_s": 0.016,
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "id": "test_reject_unmatched_monitor_times[20-10]",
+      "duration_s": 0.015,
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "id": "test_no_monitor_claim_without_events",
+      "duration_s": 0.002,
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "id": "test_cached_start_keeps_safety_checks",
+      "duration_s": 0.005,
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "id": "test_isolation_runs_as_a_separate_gate",
+      "duration_s": 0.005,
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "id": "test_repeated_wall_time_preserves_both_events",
+      "duration_s": 0.005,
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "id": "test_missing_backup_image_prevents_cached_boot",
+      "duration_s": 0.004,
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "id": "test_outage_restarts_if_evidence_write_fails",
+      "duration_s": 0.001,
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "id": "test_runtime_checks_real_bindings_format",
+      "duration_s": 0.001,
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "id": "test_up_stops_before_build_on_bad_model",
+      "duration_s": 0.005,
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "id": "test_standalone_only_for_config_and_version",
+      "duration_s": 0.001,
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "id": "test_probe_requires_real_control_and_rejects_any_tcp_connection",
+      "duration_s": 0.559,
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "id": "test_isolation_both_directions",
+      "duration_s": 0.002,
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "id": "test_browser_flow",
+      "duration_s": 0.953,
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "id": "test_http_policy",
+      "duration_s": 1.254,
+      "outcome": "passed",
+      "reason": null
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+# Change checks
+Use a focused branch, describe the acceptance criterion and add a regression test. Run make lint test build. For permission changes cover a permitted and denied request to the same ID. For infrastructure changes rehearse on a dedicated Docker host and attach sanitized event results. Keep screenshots free of secrets. Update the appropriate guide, task status and handoff before requesting review.

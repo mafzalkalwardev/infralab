@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>InfraLab • Operations</title><link rel="stylesheet" href="/static/style.css">
+<header><nav><strong><i></i> InfraLab</strong><a href="#services">Services</a><a href="#network">Network</a><a href="#recovery">Recovery</a><a href="#activity">Activity</a></nav></header>
+<main><small>OPERATIONS &nbsp; / &nbsp; READ ONLY</small><div class="heading"><h1>Host overview</h1>{% if r %}<time>{{ r.time }}</time>{% endif %}</div>
+{% if error %}<p role="alert">{{ error }} Run <code>python -m infralab report</code> on the host.</p>
+{% else %}
+{% if stale %}<p role="alert">Stale report. Refresh from the host CLI.</p>{% endif %}
+{% for error in r.errors %}<p role="alert">{{ error|capitalize }}</p>{% endfor %}
+<section class="panel"><small>{{ r.metrics.platform }} / {{ r.metrics.cores }} LOGICAL CPUS</small><div class="metrics">
+{% for key in ['cpu','memory','disk'] %}<div>{{ key|upper }}<b>{{ r.metrics[key] }}%</b><progress aria-label="{{ key }}" value="{{ r.metrics[key] }}" max="100"></progress></div>{% endfor %}
+<div>UPTIME<b>{{ r.metrics.uptime_seconds // 3600 }}h {{ r.metrics.uptime_seconds % 3600 // 60 }}m</b></div></div></section>
+<div class="grid"><div>
+<section class="panel" id="services"><h2>Services</h2>{% for name,s in r.get("services",{}).items() %}<div class="row"><b>{{ name }}</b><mark class="{{ 'good' if s.State=='running' and s.Health in ('healthy','',none) }}">{{ s.State }} {{ s.Health or '' }}</mark></div>{% else %}No service readings.{% endfor %}</section>
+<section class="panel" id="network"><h2>Network membership</h2>{% for name,nodes in r.get("networks",{}).items() %}<h3>{{ name }}</h3>{% for node,ip in nodes.items() %}<div class="row">{{ node }}<code>{{ ip }}</code></div>{% endfor %}{% else %}No network readings.{% endfor %}</section></div>
+<div><section class="panel" id="recovery"><h2>Recovery & security</h2>{% for key in ['backup','restore-test','routing','authorization','isolation','test'] %}{% set e=r.get(key) %}<div class="row"><b>{{ key }}</b>{% if e %}<mark class="{{ 'good' if e.outcome=='passed' }}">{{ e.outcome }}</mark><time>{{ e.time }}</time>{% if key=='restore-test' and e.detail %}SHA-256 verified on {{ e.detail.sha256_verified }} files{% endif %}{% else %}Unavailable{% endif %}</div>{% endfor %}</section>
+<section class="panel"><h2>Website drill</h2>
+{% for key in ['outage','recover'] %}{% set e=r.get(key) %}
+<div class="row"><b>{{ key|title }}</b>{% if e and e.detail %}HTTP {{ e.detail.http }}<time>{{ e.detail.observed }}</time>{% else %}No confirmed HTTP result{% endif %}</div>{% endfor %}
+{% if r.monitor and r.monitor.detail %}<p>Kuma readings entered by the operator</p>
+<div class="row">DOWN <time>{{ r.monitor.detail.down_at }}</time></div><div class="row">UP <time>{{ r.monitor.detail.up_at }}</time></div>
+{% else %}<p>No matching Kuma observations recorded.</p>{% endif %}</section>
+<section class="panel" id="activity"><h2>Recent activity</h2>{% for e in r.activity[:8] %}<div class="row">{{ e.id }} · {{ e.outcome }} · {{ e.duration_s }}s<time>{{ e.time }}</time>{% if e.id in ("outage","recover") and e.detail %}HTTP {{ e.detail.http }}{% endif %}{{ e.error or '' }}</div>{% else %}No checks recorded.{% endfor %}</section></div></div>
+Refresh with <code>python -m infralab report</code> then reload this page.{% endif %}</main></html>

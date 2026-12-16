@@ -1,0 +1,67 @@
+{
+  "version": "0.1.0rc1",
+  "timestamp": "2026-12-16T20:28:06.705422+00:00",
+  "environment": "Windows Server 2022 + Ubuntu 22.04 WSL2, Python 3.11.18, Docker Engine 29.10.2, Compose v5.8.1",
+  "doctor": {
+    "engine": "29.10.2",
+    "compose": "5.8.1",
+    "cores": 8,
+    "available_gib": 6.8,
+    "issues": []
+  },
+  "images": {
+    "infralab-portal:latest": "3568b1575a1b",
+    "infralab-dashboard:latest": "409e28744556",
+    "infralab-backup:latest": "9d38ae69b5d7",
+    "jc21/nginx-proxy-manager:2.17.1": "d2af7b6fd844",
+    "nginx:1.30.9-alpine": "83cc137be609",
+    "louislam/uptime-kuma:2.5.13": "d4cc60d8f4f2"
+  },
+  "ports": [
+    "127.0.0.1:8080->80/tcp",
+    "127.0.0.1:8181->81/tcp",
+    "127.0.0.1:3001->3001/tcp"
+  ],
+  "resource_sample": [
+    {"name": "infralab-proxy-1", "cpu_pct": 0.19, "mem_mib": 161},
+    {"name": "infralab-kuma-1", "cpu_pct": 2.79, "mem_mib": 169},
+    {"name": "infralab-website-1", "cpu_pct": 0.0, "mem_mib": 5.3},
+    {"name": "infralab-portal-1", "cpu_pct": 0.06, "mem_mib": 49},
+    {"name": "infralab-dashboard-1", "cpu_pct": 0.25, "mem_mib": 41}
+  ],
+  "isolation": {
+    "outcome": "passed",
+    "time": "2026-12-16T20:24:43.521961+00:00",
+    "public_app": {"control_http": 200, "cross_zone_tcp": "unreachable"},
+    "private_app": {"control_http": 200, "cross_zone_tcp": "unreachable"}
+  },
+  "backup": {
+    "snapshot": "31a6202d3d35664832c28ef45cc84aecd101d93b6e90b7897242ca7fb30b94fb",
+    "files": 4,
+    "sha256_verified": 4,
+    "integrity": "passed"
+  },
+  "pytest": {
+    "default": {"passed": 46, "skipped": 4, "failed": 0},
+    "test_live": "passed",
+    "test_persistence": "passed",
+    "ruff": "passed"
+  },
+  "monitoring": {
+    "source": "Operator transcription from Uptime Kuma",
+    "outage_requested": "2026-12-16T20:25:36.313387+00:00",
+    "outage_http_observed": "2026-12-16T20:25:49.771655+00:00",
+    "outage_http": 502,
+    "kuma_down_at": "2026-12-16T20:25:52.967000+00:00",
+    "recovery_requested": "2026-12-16T20:26:20.337606+00:00",
+    "recovery_http_observed": "2026-12-16T20:26:21.657328+00:00",
+    "recovery_http": 200,
+    "kuma_up_at": "2026-12-16T20:26:32.968000+00:00",
+    "demo_record": "passed"
+  },
+  "compose_compatibility": {
+    "required": "Docker Compose plugin with up --wait and --wait-timeout (Compose V2 family)",
+    "observed": "v5.8.1",
+    "note": "Compose v5.x is the current Docker Compose CLI plugin and is compatible with this lab"
+  }
+}
