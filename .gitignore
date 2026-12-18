@@ -13,6 +13,8 @@ __pycache__/
 build/
 dist/
 evidence/
+!evidence/published/
+!evidence/published/latest.json
 secrets/
 repository/
 .terraform/

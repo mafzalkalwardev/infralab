@@ -2,7 +2,7 @@
 
 **0.1.0rc1 · 16 December 2026 UTC · Windows Server 2022 + Ubuntu 22.04 WSL2**
 
-No credentials, private keys, volume dumps or raw event logs are included. Dashboard projection: [published/latest.json](host-dashboard-snapshot.json). Earlier native-only case timings remain in [test-results.json](test-results.json).
+No credentials, private keys, volume dumps or raw event logs are included. Dashboard projection: [published/latest.json](../evidence/published/latest.json). Earlier native-only case timings remain in [test-results.json](test-results.json).
 
 ## Platform
 

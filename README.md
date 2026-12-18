@@ -1,10 +1,10 @@
 # InfraLab — Single-Host Secure Infrastructure and Network Operations Lab
 
-**University release candidate 0.1.0rc1** · [Release readiness](RELEASE_READINESS.md) · [13-minute demonstration](docs/DEMO.md) · [Viva questions](docs/VIVA_QUESTIONS.md) · [Account access](docs/USER_GUIDE.md)
+**University release candidate 0.1.0rc1** · [Release readiness](RELEASE_READINESS.md) · [13-minute demonstration](docs/DEMO.md) · [Viva questions](docs/VIVA_QUESTIONS.md)
 
 Operate a fictional company's website and staff portal on one Docker host. Trace requests, enforce department access, isolate two backends, interrupt the website, observe its recovery and restore an encrypted snapshot without replacing live files.
 
-**Verification boundary.** Live single-host acceptance completed on Windows Server 2022 with Ubuntu 22.04 WSL2, Docker Engine 29.10.2 and **Compose v5.8.1**. See [release readiness](RELEASE_READINESS.md) and [acceptance evidence](docs/ACCEPTANCE_EVIDENCE.md). An earlier Windows native rehearsal remains in [test-results.json](docs/test-results.json). The [GitHub repository](https://github.com/mafzalkalwardev/infralab) is private. Cloud deployment remains optional.
+**Verification boundary.** Live single-host acceptance completed on Windows Server 2022 with Ubuntu 22.04 WSL2, Docker Engine 29.10.2 and **Compose v5.8.1**. See [release readiness](RELEASE_READINESS.md) and [acceptance evidence](docs/ACCEPTANCE_EVIDENCE.md). An earlier Windows native rehearsal remains in [test-results.json](docs/test-results.json). Optional cloud and publication stay approval-gated.
 
 ## Architecture
 

@@ -2,7 +2,7 @@
 
 **0.1.0rc1 · 16 December 2026 · Live host candidate**
 
-The source, student guides and **live single-host deployment** were demonstrated on Windows Server 2022 with Ubuntu 22.04 WSL2 and Docker Engine 29.10.2. The owner approved private GitHub delivery. Public hosting and optional cloud resources remain out of scope.
+The source, student guides and **live single-host deployment** were demonstrated on Windows Server 2022 with Ubuntu 22.04 WSL2 and Docker Engine 29.10.2. **Publication remains pending separate approval.** No push, cloud resource or external publication was made.
 
 ## What was verified
 
@@ -84,17 +84,3 @@ python -m infralab report
 The [architecture](ARCHITECTURE.md) keeps operator actions in infralab/, application code in apps/, the offline worker in backup/, automated checks in tests/ and student instructions in docs/. compose.yaml defines the runtime. The dashboard reads a filtered JSON file. It has no Docker socket or command execution.
 
 HTTP is plaintext. The read-only dashboard has no login. Docker operators and the local filesystem are trusted. Generated demo credentials require private handling. The Restic archive cannot survive loss of the same disk. No CI execution, production certification or image vulnerability scan is claimed. The inert cloud overlay creates no tunnel, DNS record or Terraform deployment. See [security](SECURITY.md), [audit](docs/AUDIT.md), [troubleshooting](docs/TROUBLESHOOTING.md) and [viva preparation](docs/VIVA_QUESTIONS.md).
-
-## Historical remote host preflight (2026-12-16)
-
-Server Manager showed the Hyper-V role and the WSL and Containers features unchecked on a Windows Server 2022 VM. The wizard accepted role selection and was cancelled before installation. No guest boot, Docker runtime or PRD §28 result was verified on this host.
-
-Source staging only. The local release ZIP matched its checksum and was extracted over RDP. The extracted tree was visually inspected. No application was started or published.
-
-## Final archive verification
-
-The later WSL2 run supersedes the preflight blockers. The local copy in dist matched both the supplied SHA-256 and the checksum file. Archive CRCs passed. See [host evidence](docs/ACCEPTANCE_EVIDENCE.md). Live tests were run on the server. The owner subsequently authorized the private GitHub push.
-
-## Private GitHub delivery
-
-[InfraLab](https://github.com/mafzalkalwardev/infralab) is private. Pre-push verification passed Ruff, both Compose models and 48 local tests in 26.97 seconds. The two Docker-only tests passed separately on the acceptance host. See [account access](docs/USER_GUIDE.md). Keep credentials and runtime state outside Git. Check GitHub Actions for the current CI result.

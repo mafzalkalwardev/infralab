@@ -1,0 +1,244 @@
+{
+  "time": "2026-12-18T09:41:16.876471+00:00",
+  "metrics": {
+    "platform": "WSL2",
+    "cpu": 1.0,
+    "memory": 12.6,
+    "disk": 0.7,
+    "free_gib": 948.67,
+    "available_gib": 6.78,
+    "cores": 8,
+    "uptime_seconds": 73463
+  },
+  "errors": [],
+  "services": {
+    "dashboard": {
+      "State": "running",
+      "Health": "healthy",
+      "Ports": ""
+    },
+    "kuma": {
+      "State": "running",
+      "Health": "healthy",
+      "Ports": "127.0.0.1:3001->3001/tcp"
+    },
+    "portal": {
+      "State": "running",
+      "Health": "healthy",
+      "Ports": ""
+    },
+    "proxy": {
+      "State": "running",
+      "Health": "healthy",
+      "Ports": "443/tcp, 127.0.0.1:8080->80/tcp, 127.0.0.1:8181->81/tcp"
+    },
+    "website": {
+      "State": "running",
+      "Health": "healthy",
+      "Ports": "80/tcp"
+    }
+  },
+  "networks": {
+    "edge": {
+      "infralab-proxy-1": "172.20.0.3",
+      "infralab-kuma-1": "172.20.0.4",
+      "infralab-dashboard-1": "172.20.0.2"
+    },
+    "public_app": {
+      "infralab-proxy-1": "172.18.0.4",
+      "infralab-website-1": "172.18.0.2",
+      "infralab-kuma-1": "172.18.0.3"
+    },
+    "private_app": {
+      "infralab-proxy-1": "172.19.0.4",
+      "infralab-kuma-1": "172.19.0.3",
+      "infralab-portal-1": "172.19.0.2"
+    }
+  },
+  "activity": [
+    {
+      "id": "monitor",
+      "time": "2026-12-16T20:27:08.266848+00:00",
+      "outcome": "passed",
+      "duration_s": 0.002,
+      "detail": {
+        "down_at": "2026-12-16T20:25:52.967000+00:00",
+        "up_at": "2026-12-16T20:26:32.968000+00:00",
+        "outage_requested": "2026-12-16T20:25:36.313387+00:00",
+        "recovery_requested": "2026-12-16T20:26:20.337606+00:00"
+      }
+    },
+    {
+      "id": "recover",
+      "time": "2026-12-16T20:26:20.337555+00:00",
+      "outcome": "passed",
+      "duration_s": 1.32,
+      "detail": {
+        "http": 200,
+        "requested": "2026-12-16T20:26:20.337606+00:00",
+        "observed": "2026-12-16T20:26:21.657328+00:00"
+      }
+    },
+    {
+      "id": "outage",
+      "time": "2026-12-16T20:25:36.304150+00:00",
+      "outcome": "passed",
+      "duration_s": 13.468,
+      "detail": {
+        "http": 502,
+        "requested": "2026-12-16T20:25:36.313387+00:00",
+        "observed": "2026-12-16T20:25:49.771655+00:00"
+      }
+    },
+    {
+      "id": "test",
+      "time": "2026-12-16T20:24:35.360183+00:00",
+      "outcome": "passed",
+      "duration_s": 26.308
+    },
+    {
+      "id": "restore-test",
+      "time": "2026-12-16T20:24:51.968644+00:00",
+      "outcome": "passed",
+      "duration_s": 9.699,
+      "detail": {
+        "sha256_verified": 4,
+        "snapshot": "31a6202d3d35664832c28ef45cc84aecd101d93b6e90b7897242ca7fb30b94fb"
+      }
+    },
+    {
+      "id": "isolation",
+      "time": "2026-12-16T20:24:43.521961+00:00",
+      "outcome": "passed",
+      "duration_s": 8.446
+    },
+    {
+      "id": "authorization",
+      "time": "2026-12-16T20:24:41.432271+00:00",
+      "outcome": "passed",
+      "duration_s": 2.089
+    },
+    {
+      "id": "routing",
+      "time": "2026-12-16T20:24:35.360244+00:00",
+      "outcome": "passed",
+      "duration_s": 6.071
+    },
+    {
+      "id": "restore-test",
+      "time": "2026-12-16T20:24:30.204382+00:00",
+      "outcome": "passed",
+      "duration_s": 4.918,
+      "detail": {
+        "sha256_verified": 4,
+        "snapshot": "31a6202d3d35664832c28ef45cc84aecd101d93b6e90b7897242ca7fb30b94fb"
+      }
+    },
+    {
+      "id": "snapshots",
+      "time": "2026-12-16T20:24:26.316621+00:00",
+      "outcome": "passed",
+      "duration_s": 3.691
+    },
+    {
+      "id": "backup",
+      "time": "2026-12-16T20:24:18.082189+00:00",
+      "outcome": "passed",
+      "duration_s": 8.029,
+      "detail": {
+        "files": 4,
+        "snapshot": "31a6202d3d35664832c28ef45cc84aecd101d93b6e90b7897242ca7fb30b94fb"
+      }
+    },
+    {
+      "id": "isolation",
+      "time": "2026-12-16T20:24:09.802488+00:00",
+      "outcome": "passed",
+      "duration_s": 8.039
+    }
+  ],
+  "monitor": {
+    "id": "monitor",
+    "time": "2026-12-16T20:27:08.266848+00:00",
+    "outcome": "passed",
+    "duration_s": 0.002,
+    "detail": {
+      "down_at": "2026-12-16T20:25:52.967000+00:00",
+      "up_at": "2026-12-16T20:26:32.968000+00:00",
+      "outage_requested": "2026-12-16T20:25:36.313387+00:00",
+      "recovery_requested": "2026-12-16T20:26:20.337606+00:00"
+    }
+  },
+  "recover": {
+    "id": "recover",
+    "time": "2026-12-16T20:26:20.337555+00:00",
+    "outcome": "passed",
+    "duration_s": 1.32,
+    "detail": {
+      "http": 200,
+      "requested": "2026-12-16T20:26:20.337606+00:00",
+      "observed": "2026-12-16T20:26:21.657328+00:00"
+    }
+  },
+  "outage": {
+    "id": "outage",
+    "time": "2026-12-16T20:25:36.304150+00:00",
+    "outcome": "passed",
+    "duration_s": 13.468,
+    "detail": {
+      "http": 502,
+      "requested": "2026-12-16T20:25:36.313387+00:00",
+      "observed": "2026-12-16T20:25:49.771655+00:00"
+    }
+  },
+  "test": {
+    "id": "test",
+    "time": "2026-12-16T20:24:35.360183+00:00",
+    "outcome": "passed",
+    "duration_s": 26.308
+  },
+  "restore-test": {
+    "id": "restore-test",
+    "time": "2026-12-16T20:24:51.968644+00:00",
+    "outcome": "passed",
+    "duration_s": 9.699,
+    "detail": {
+      "sha256_verified": 4,
+      "snapshot": "31a6202d3d35664832c28ef45cc84aecd101d93b6e90b7897242ca7fb30b94fb"
+    }
+  },
+  "isolation": {
+    "id": "isolation",
+    "time": "2026-12-16T20:24:43.521961+00:00",
+    "outcome": "passed",
+    "duration_s": 8.446
+  },
+  "authorization": {
+    "id": "authorization",
+    "time": "2026-12-16T20:24:41.432271+00:00",
+    "outcome": "passed",
+    "duration_s": 2.089
+  },
+  "routing": {
+    "id": "routing",
+    "time": "2026-12-16T20:24:35.360244+00:00",
+    "outcome": "passed",
+    "duration_s": 6.071
+  },
+  "snapshots": {
+    "id": "snapshots",
+    "time": "2026-12-16T20:24:26.316621+00:00",
+    "outcome": "passed",
+    "duration_s": 3.691
+  },
+  "backup": {
+    "id": "backup",
+    "time": "2026-12-16T20:24:18.082189+00:00",
+    "outcome": "passed",
+    "duration_s": 8.029,
+    "detail": {
+      "files": 4,
+      "snapshot": "31a6202d3d35664832c28ef45cc84aecd101d93b6e90b7897242ca7fb30b94fb"
+    }
+  }
+}

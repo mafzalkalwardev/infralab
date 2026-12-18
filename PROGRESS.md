@@ -26,20 +26,3 @@ QEMU guest with nested-virt CPU flags. Enabled WSL + VirtualMachinePlatform; ope
 
 ## Remaining work
 Optional cloud (M8) after separate authorization. Publication/ship remains approval-gated. Keep WSL/Docker alive between sessions for lab use.
-
-## Final submission package • 2026-12-16
-Built `C:\Users\Administrator\Documents\InfraLab-Final-Submission.zip` (SHA-256 in sibling `.sha256`). Includes source, engineering docs, Compose v5 notes, sanitized live evidence. Excludes credentials, keys, databases, `.venv` and Docker volumes. Live services preserved.
-
-## Historical remote host preflight (2026-12-16)
-
-Inspected Windows Server 2022 Standard (16 GB, eight virtual processors) over RDP. Hyper-V, Containers and WSL were unchecked. Cancelled the wizard before installation. No Docker deployment or live tests ran.
-
-Verified the local SHA-256 and archive CRCs. Extracted the candidate under Documents/InfraLab-source/infralab over RDP and observed the project tree. Remote file hashes and startup remain unverified.
-
-## Final archive verification
-
-The later WSL2 run supersedes the preflight blockers. The local copy in dist matched both the supplied SHA-256 and the checksum file. Archive CRCs passed. See [host evidence](docs/ACCEPTANCE_EVIDENCE.md). Live tests were run on the server. The owner subsequently authorized the private GitHub push.
-
-## Private GitHub delivery
-
-[InfraLab](https://github.com/mafzalkalwardev/infralab) is private. Pre-push verification passed Ruff, both Compose models and 48 local tests in 26.97 seconds. The two Docker-only tests passed separately on the acceptance host. See [account access](docs/USER_GUIDE.md). Keep credentials and runtime state outside Git. Check GitHub Actions for the current CI result.

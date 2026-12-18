@@ -11,11 +11,6 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install -e '.[dev]'
-      - name: Use an isolated Docker configuration for public images
-        run: |
-          config="$(mktemp -d "$RUNNER_TEMP/infralab-docker.XXXXXXXX")"
-          printf '{}\n' > "$config/config.json"
-          echo "DOCKER_CONFIG=$config" >> "$GITHUB_ENV"
       - run: make lint test build
       - run: docker compose -f compose.yaml -f compose.cloud.yaml config -q
       - run: python -m infralab up

@@ -20,17 +20,3 @@ Read docs/AUDIT.md before release work. Existing portal sessions expire at upgra
 
 ## Candidate 0.1.0rc1
 Read RELEASE_READINESS.md for current evidence. Demo record is operator transcription of Kuma timestamps with timezone checks. It must never be described as direct Kuma measurement. Preserve event uniqueness even on clocks with coarse resolution. NPM admin and Kuma admin credentials were created on this host for lab use only; handle privately.
-
-## Historical remote host preflight (2026-12-16)
-
-Windows Server 2022 guest preflight only. Server Manager accepted Hyper-V role selection. This does not establish that nested virtualization works. The WSL feature was unchecked.
-
-The staged candidate predates the five local preflight documentation edits. WinRM over HTTPS did not respond. No tunnel was created.
-
-## Final archive verification
-
-The later WSL2 run supersedes the preflight blockers. The local copy in dist matched both the supplied SHA-256 and the checksum file. Archive CRCs passed. See [host evidence](docs/ACCEPTANCE_EVIDENCE.md). Live tests were run on the server. The owner subsequently authorized the private GitHub push.
-
-## Private GitHub delivery
-
-[InfraLab](https://github.com/mafzalkalwardev/infralab) is private. Pre-push verification passed Ruff, both Compose models and 48 local tests in 26.97 seconds. The two Docker-only tests passed separately on the acceptance host. See [account access](docs/USER_GUIDE.md). Keep credentials and runtime state outside Git. Check GitHub Actions for the current CI result.

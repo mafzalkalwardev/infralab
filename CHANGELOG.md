@@ -1,5 +1,4 @@
-# 0.1.0rc1 • University release candidate • 2026-12-16
-- Recorded WSL2 acceptance, sanitized monitoring and restore evidence, and private account access instructions.
+# 0.1.0rc1 • Local university candidate • 2026-12-16
 - Added cached startup, a separate isolation command, operator-entered Kuma timestamps and dashboard drill history.
 - Preserved same-tick evidence files and restored the website on outage evidence write failure.
 - Rehearsed installation and native checks. Updated student guides and the release checklist.

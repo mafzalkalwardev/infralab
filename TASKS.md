@@ -14,17 +14,3 @@
 |M7|M1–6|VERIFIED|Port, storage, engine-target and TCP probe tests passed. Both bridges and mounts proved live|
 |M8|Verified core|BLOCKED|Optional cloud requires acceptance and authorization|
 |M9|M7|VERIFIED|Supported-host deployment and supervised live gates completed on Windows Server 2022 + WSL2. No publish/push|
-
-## Historical remote host preflight (2026-12-16)
-
-M9 remains blocked. Verify a Linux Docker Engine with Compose and a working operator shell before the live drills.
-
-M9 staging complete. Remote shell access and Linux runtime checks are still pending.
-
-## Final archive verification
-
-The later WSL2 run supersedes the preflight blockers. The local copy in dist matched both the supplied SHA-256 and the checksum file. Archive CRCs passed. See [host evidence](docs/ACCEPTANCE_EVIDENCE.md). Live tests were run on the server. The owner subsequently authorized the private GitHub push.
-
-## Private GitHub delivery
-
-[InfraLab](https://github.com/mafzalkalwardev/infralab) is private. Pre-push verification passed Ruff, both Compose models and 48 local tests in 26.97 seconds. The two Docker-only tests passed separately on the acceptance host. See [account access](docs/USER_GUIDE.md). Keep credentials and runtime state outside Git. Check GitHub Actions for the current CI result.
